@@ -1,0 +1,59 @@
+name: GT1 9A68 Test Build
+on:
+  push:
+    branches:
+      - gt1-skip-gputicks-cs-090
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-test:
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - name: Checkout official 0.9.0 source
+        uses: actions/checkout@v4
+        with:
+          repository: b00t0x/WhateverXe
+          ref: 6a928354b034fa6f43eafba795d0293a6d8ea37c
+          persist-credentials: false
+      - name: Apply -wex-skip-gputicks + CS whitelist patch
+        shell: bash
+        run: |
+          echo "ZGlmZiAtLWdpdCBhL1doYXRldmVyWGUva2Vybl94ZS5jcHAgYi9XaGF0ZXZlclhlL2tlcm5feGUuY3BwCmluZGV4IDg5MTIyZWMuLmQxODFhM2QgMTAwNjQ0Ci0tLSBhL1doYXRldmVyWGUva2Vybl94ZS5jcHAKKysrIGIvV2hhdGV2ZXJYZS9rZXJuX3hlLmNwcApAQCAtNDU0NCw2ICs0NTQ0LDEwIEBAIHZvaWQgWEU6OnByb2Nlc3NLZXJuZWwoS2VybmVsUGF0Y2hlciAmcGF0Y2hlciwgRGV2aWNlSW5mbyAqaW5mbykgewogCS8vIFRoaXMgbXVzdCBwcmVjZWRlIHRnbExvYWRIRE1JV2lyaW5nLCB0Z2xQcmVwYXJlTU1JT1VDIGFuZCBUR0wgRklBIHJlYWRzLgogCWF1dG8gcGh5c2ljYWxHUFUgPSBPU0R5bmFtaWNDYXN0KElPUENJRGV2aWNlLCBpbmZvLT52aWRlb0J1aWx0aW4pOwogCXNlbGVjdFByb2ZpbGUoWEVMUDo6ZGV2aWNlUHJvZmlsZShwaHlzaWNhbEdQVSkpOworCS8vIE9wdC1pbiB3b3JrYXJvdW5kOiBvbiBzb21lIFRHTC1IIEdUMSBwYXJ0cyAoc2VlbiBvbiBpNy0xMTg1MEgsIHBoeXNpY2FsIDlBNjApIGEgR1BVX1RJQ0tTCisJLy8gKDB4MjkxMCkgcmVhZCBoYW5ncyB0aGUgbWFjaGluZSB3aXRoIGEgbWFjaGluZSBjaGVjay4gVGhlIGRvbm9yIHRyZWF0cyAwIGFzICJubyBzYW1wbGUiLgorCXRnbFNraXBHUFVUaWNrcz1jaGVja0tlcm5lbEFyZ3VtZW50KCItd2V4LXNraXAtZ3B1dGlja3MiKTsKKwlJT1JlZ2lzdHJ5RW50cnk6OmdldFJlZ2lzdHJ5Um9vdCgpLT5zZXRQcm9wZXJ0eSgiV2hhdGV2ZXJYZVNraXBHUFVUaWNrcyIsdGdsU2tpcEdQVVRpY2tzKTsKICAgICAvLyBBRExQX0xPQURfT05MWV9LRVJORUw6IGRvIG5vdCBlbnRlciBUR0wgTU1JTy9GSUEsIGJvb3RzdHJhcCBvciBWTSBzZXR1cC4KICAgICBjb25zdCBhdXRvIHBoeXNpY2FsRW50cnk9WEVMUDo6ZGV2aWNlRW50cnkoeGVQcm9maWxlLmlkZW50aXR5KTsKICAgICBhZGxwTG9hZE9ubHk9cGh5c2ljYWxFbnRyeSAmJiB4ZVByb2ZpbGUubW9iaWxlRGlzcGxheTEzKCkgJiYKQEAgLTE5MTc4LDYgKzE5MTgyLDggQEAgdWludDMyX3QgWEU6OndyYXBUR0xUb3BEREModm9pZCAqZmIsIGludCBjb25uZWN0aW9uLCB1aW50MzJfdCBibG9jaywgdWludDMyX3QgdHkKIH0KIAogdWludDMyX3QgWEU6OndyYXBUR0xSZWdpc3RlclJlYWQodm9pZCAqYWNjZXNzLCB1bnNpZ25lZCBsb25nIHJlZykgeworCWlmIChyZWcgPT0gMHgyOTEwICYmIGNhbGxiYWNrWEUtPnRnbFNraXBHUFVUaWNrcykKKwkJcmV0dXJuIDA7CiAgaWYoY29tYm9DbG9ja0FjY2VzcyhhY2Nlc3MpKXJlZz1jb21ib0Nsb2NrVHJhbnNhY3Rpb24udHJhbnNsYXRpb24ucmVnKHJlZyxYRUxQQ29tYm9DbG9jazo6ZG9ub3JQQyhjYWxsYmFja1hFLT5mcmFtZWJ1ZmZlckNsb2NrSW1hZ2UscmVpbnRlcnByZXRfY2FzdDx1aW50cHRyX3Q+KF9fYnVpbHRpbl9yZXR1cm5fYWRkcmVzcygwKSkpKTsKICBjb25zdCBib29sIHRyYWNlPXRnbFRyYW5zaXRpb25SZWdpc3RlcihyZWcpOwogIGlmKHRyYWNlKXRnbFRyYW5zaXRpb25SZWNvcmQoMzUsZmFsc2UsYWNjZXNzLHJlZyx0Z2xDb25uZWN0aW9uQ2FsbGVyKF9fYnVpbHRpbl9yZXR1cm5fYWRkcmVzcygwKSksMCk7CmRpZmYgLS1naXQgYS9XaGF0ZXZlclhlL2tlcm5feGUuaHBwIGIvV2hhdGV2ZXJYZS9rZXJuX3hlLmhwcAppbmRleCBjNTEyMDg2Li5jNmFmYTEyIDEwMDY0NAotLS0gYS9XaGF0ZXZlclhlL2tlcm5feGUuaHBwCisrKyBiL1doYXRldmVyWGUva2Vybl94ZS5ocHAKQEAgLTkzMiw2ICs5MzIsNyBAQCBwcml2YXRlOgogCV9fYXR0cmlidXRlX18oKG5vaW5saW5lKSkgc3RhdGljIGJvb2wgcnVuWEVMUE1lbW9yeVN0YWdlKElPU2VydmljZSAqdGhhdCwgSU9QQ0lEZXZpY2UgKnByb3ZpZGVyKTsKIAlfX2F0dHJpYnV0ZV9fKChub2lubGluZSkpIHN0YXRpYyBib29sIGNvbmZpZ3VyZUFsZGVyTGFrZU5XaXRoR1QoSU9TZXJ2aWNlICp0aGF0LCBJT1BDSURldmljZSAqcHJvdmlkZXIsIElPTWVtb3J5TWFwICptYXAsIGJvb2wgJnJlbGVhc2VkKTsKIAlib29sIHRnbEFjY2VsZXJhdG9yUmVxdWVzdGVkIHtmYWxzZX0sIHRnbEFjY2VsZXJhdG9yUmVhZHkge2ZhbHNlfTsKKwlib29sIHRnbFNraXBHUFVUaWNrcyB7ZmFsc2V9OyAvLyAtd2V4LXNraXAtZ3B1dGlja3M6IHJldHVybiAwIGZvciBHUFVfVElDS1MgKDB4MjkxMCkgcmVhZHMuCiAJbWFjaF92bV9hZGRyZXNzX3Qgb3JnVEdMQWNjZWxlcmF0b3JQcm9iZSB7fSwgb3JnVEdMQWNjZWxlcmF0b3JGYWlsdXJlIHt9OwogCW1hY2hfdm1fYWRkcmVzc190IG9yZ1RHTEFjY2VsZXJhdG9yUmVnaXN0ZXIge30sIG9yZ1RHTEFjY2VsZXJhdG9yU3RhdHVzTWVtb3J5IHt9LCBvcmdUR0xBY2NlbGVyYXRvckVuZ2luZSB7fTsKIAlzdGF0aWMgSU9TZXJ2aWNlICp3cmFwVEdMQWNjZWxlcmF0b3JQcm9iZShJT1NlcnZpY2UgKnRoYXQsIElPU2VydmljZSAqcHJvdmlkZXIsIFNJbnQzMiAqc2NvcmUpOwpkaWZmIC0tZ2l0IGEvdGVzdHMvZml4dHVyZXMvYm9vdF9hcmd1bWVudF9uYW1lcy5qc29uIGIvdGVzdHMvZml4dHVyZXMvYm9vdF9hcmd1bWVudF9uYW1lcy5qc29uCmluZGV4IDcyMDlmNzIuLjJhZTczYjUgMTAwNjQ0Ci0tLSBhL3Rlc3RzL2ZpeHR1cmVzL2Jvb3RfYXJndW1lbnRfbmFtZXMuanNvbgorKysgYi90ZXN0cy9maXh0dXJlcy9ib290X2FyZ3VtZW50X25hbWVzLmpzb24KQEAgLTE1MCw1ICsxNTAsNiBAQAogICAiLXdleC1kaXNwbGF5MTMtb2ZmbGluZSI6IFtdLAogICAiLXdleC1kc2ktaGRtaS10ZXN0IjogW10sCiAgICItd2V4LWRzaS1wb3dlci10ZXN0IjogW10sCi0gICItd2V4LW5vLWVkcCI6IFtdCisgICItd2V4LW5vLWVkcCI6IFtdLAorICAiLXdleC1za2lwLWdwdXRpY2tzIjogW10KIH0KLS0tIGEvV2hhdGV2ZXJYZS9rZXJuX3hlX2RhdGFfcG9saWN5LmhwcAorKysgYi9XaGF0ZXZlclhlL2tlcm5feGVfZGF0YV9wb2xpY3kuaHBwCkBAIC00Nyw3ICs0Nyw4IEBACiAgICAgaWYgKHN0cm5jbXAocGF0aCwgbWV0YWwsIHNpemVvZihtZXRhbCktMSkpIHJldHVybiBDbGllbnQ6Ok5vbmU7CiAgICAgcGF0aCArPSBzaXplb2YobWV0YWwpLTE7CiAgICAgcmV0dXJuICFzdHJjbXAocGF0aCwgIkFwcGxlSW50ZWxUR0xHcmFwaGljc01UTERyaXZlciIpIHx8ICFzdHJjbXAocGF0aCwgImRlc2NyaXB0b3IuZHlsaWIiKSB8fAotICAgICAgICAhc3RyY21wKHBhdGgsICJpbXBvc3Rvci5keWxpYiIpIHx8ICFzdHJjbXAocGF0aCwgImxpYmlnZG1kLmR5bGliIikgPyBDbGllbnQ6OldlYktpdEdQVSA6IENsaWVudDo6Tm9uZTsKKyAgICAgICAgIXN0cmNtcChwYXRoLCAiaW1wb3N0b3IuZHlsaWIiKSB8fCAhc3RyY21wKHBhdGgsICJsaWJpZ2RtZC5keWxpYiIpIHx8CisgICAgICAgICFzdHJjbXAocGF0aCwgIkNTIikgPyBDbGllbnQ6OldlYktpdEdQVSA6IENsaWVudDo6Tm9uZTsKIH0KIGlubGluZSBib29sIHJlYWRPbmx5KGludCBtb2RlKSB7IHJldHVybiBtb2RlID09IDE7IH0gLy8gRlJFQUQsIG5vIGNyZWF0ZS90cnVuY2F0ZS93cml0ZSBmbGFncy4KIGlubGluZSBib29sIGV4ZWN1dGVPbmx5KGludCBwcm90LCBpbnQgZmxhZ3MpIHsKLS0tIGEvdGVzdHMveGVfZGF0YV9wb2xpY3kuY3BwCisrKyBiL3Rlc3RzL3hlX2RhdGFfcG9saWN5LmNwcApAQCAtNTYsNyArNTYsNyBAQAogICAgICAgICBhc3NlcnQoIXNlcnZpY2UoKHN0ZDo6c3RyaW5nKHJvb3QpK3dlYikuY19zdHIoKSwgQ2xpZW50OjpXZWJLaXRHUFUpKTsKICAgICBhc3NlcnQoIXNlcnZpY2UobnVsbHB0ciwgQ2xpZW50OjpXZWJLaXRHUFUpKTsKICAgICBjb25zdCBzdGQ6OnN0cmluZyBtdGwgPSAiL0xpYnJhcnkvR1BVQnVuZGxlcy9BcHBsZUludGVsVEdMR3JhcGhpY3NNVExEcml2ZXIuYnVuZGxlL0NvbnRlbnRzL01hY09TLyI7Ci0gICAgZm9yIChhdXRvIG5hbWUgOiB7IkFwcGxlSW50ZWxUR0xHcmFwaGljc01UTERyaXZlciIsICJkZXNjcmlwdG9yLmR5bGliIiwgImltcG9zdG9yLmR5bGliIiwgImxpYmlnZG1kLmR5bGliIn0pIHsKKyAgICBmb3IgKGF1dG8gbmFtZSA6IHsiQXBwbGVJbnRlbFRHTEdyYXBoaWNzTVRMRHJpdmVyIiwgImRlc2NyaXB0b3IuZHlsaWIiLCAiaW1wb3N0b3IuZHlsaWIiLCAibGliaWdkbWQuZHlsaWIiLCAiQ1MifSkgewogICAgICAgICBhc3NlcnQoY2xpZW50Rm9yRmlsZSgobXRsK25hbWUpLmNfc3RyKCksIHRydWUpID09IENsaWVudDo6V2ViS2l0R1BVKTsKICAgICAgICAgYXNzZXJ0KGNsaWVudEZvckZpbGUoKCIvU3lzdGVtL1ZvbHVtZXMvRGF0YSIrbXRsK25hbWUpLmNfc3RyKCksIHRydWUpID09IENsaWVudDo6V2ViS2l0R1BVKTsKICAgICAgICAgYXNzZXJ0KGNsaWVudEZvckZpbGUoKG10bCtuYW1lKS5jX3N0cigpLCBmYWxzZSkgPT0gQ2xpZW50OjpOb25lKTsK" | base64 -D | git apply --verbose
+      - name: Checkout MacKernelSDK
+        uses: actions/checkout@v4
+        with:
+          repository: acidanthera/MacKernelSDK
+          ref: 05094e5e88cec7caedbfb35e8449ed0db94bf95b
+          path: MacKernelSDK
+          persist-credentials: false
+      - name: Checkout Lilu
+        uses: actions/checkout@v4
+        with:
+          repository: acidanthera/Lilu
+          ref: 1.7.2
+          path: build/dependencies/Lilu
+          persist-credentials: false
+      - name: Prepare Lilu development files
+        shell: bash
+        run: |
+          mkdir -p Lilu.kext/Contents/Resources
+          ln -s "$GITHUB_WORKSPACE/build/dependencies/Lilu/Lilu/Headers" Lilu.kext/Contents/Resources/Headers
+          ln -s "$GITHUB_WORKSPACE/build/dependencies/Lilu/Lilu/Library" Lilu.kext/Contents/Resources/Library
+      - name: Run CPU tests
+        run: python3 tools/test.py
+      - name: Build RELEASE
+        run: python3 tools/build.py --release --output build/RELEASE
+      - name: Package
+        shell: bash
+        run: |
+          python3 tools/package.py --build build/RELEASE --configuration RELEASE
+          cd build/dist
+          shasum -a 256 *.zip > SHA256SUMS.txt
+      - name: Create public test release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create gt1-0.9.0-skip-gputicks-cs build/dist/*.zip build/dist/SHA256SUMS.txt --repo "${{ github.repository }}" --target gt1-skip-gputicks-cs-090 --title "GT1 9A68 Test Build: 0.9.0 + -wex-skip-gputicks + WebKit CS whitelist" --notes "Unofficial test build for TGL-H GT1 (9A68). Base: official WhateverXe 0.9.0 + Elezorn -wex-skip-gputicks patch. Use together with official WhateverXe-Graphics 0.4.6 and -wex-skip-gputicks boot-arg. Also adds CS to the WebKit GPU Metal driver whitelist (fixes Safari/WebKit GPU dyld failure on @loader_path/CS)."
